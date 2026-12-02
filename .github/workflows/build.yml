@@ -32,8 +32,6 @@ jobs:
           path-type: minimal
           update: true
           install: >-
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-make
             zip
 
       - name: Install Qt
@@ -44,12 +42,16 @@ jobs:
           host: 'windows'
           target: 'desktop'
           arch: 'win64_mingw'
-          tools: 'tools_opensslv3_src'
+          tools: 'tools_mingw1310 tools_opensslv3_src'
 
       - name: Build
         shell: msys2 {0}
         run: |
-          export PATH="$QT_ROOT_DIR\bin:$PATH"
+          QT_BIN="$(cygpath -u "$QT_ROOT_DIR")/bin"
+          MINGW_BIN="$(cygpath -u "$IQTA_TOOLS")/mingw1310_64/bin"
+          export PATH="$MINGW_BIN:$QT_BIN:$PATH"
+
+          which g++ mingw32-make qmake
 
           cd src
           mkdir build
