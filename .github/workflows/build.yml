@@ -43,15 +43,17 @@ jobs:
       - name: Build
         shell: msys2 {0}
         run: |
-          export PATH="/ucrt64/qt6-static/bin:/ucrt64/share/qt6/bin:/ucrt64/bin:$PATH"
+          export PATH="/ucrt64/qt6-static/bin:/ucrt64/bin:/ucrt64/share/qt6/bin:$PATH"
 
-          which g++ mingw32-make qmake
+          qmake -query
+          qmake -query QT_INSTALL_HEADERS
+          qmake -query QT_INSTALL_LIBS
+          qmake -query QT_INSTALL_PREFIX
 
-          test -f /ucrt64/share/qt6/bin/uic.exe
-          test -f /ucrt64/share/qt6/bin/rcc.exe
-          mkdir -p /ucrt64/qt6-static/bin
-          cp /ucrt64/share/qt6/bin/uic.exe /ucrt64/qt6-static/bin/uic.exe
-          cp /ucrt64/share/qt6/bin/rcc.exe /ucrt64/qt6-static/bin/rcc.exe
+          ls /ucrt64/qt6-static/include/qt6/QtWidgets/QWidget
+          ls /ucrt64/qt6-static/lib/libQt6Widgets.a
+          test -f /ucrt64/qt6-static/include/qt6/QtWidgets/QWidget
+          test -f /ucrt64/qt6-static/lib/libQt6Widgets.a
 
           cd src
           mkdir build
