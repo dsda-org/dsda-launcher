@@ -35,6 +35,7 @@ jobs:
           install: >-
             mingw-w64-ucrt-x86_64-gcc
             mingw-w64-ucrt-x86_64-make
+            mingw-w64-ucrt-x86_64-qt6-base
             mingw-w64-ucrt-x86_64-qt6-static
             zip
 
@@ -45,10 +46,14 @@ jobs:
 
           which g++ mingw32-make qmake || ls /ucrt64/qt6-static/bin
 
+          find /ucrt64 -iname "uic*" -o -iname "rcc*" | head
+
           cd src
           mkdir build
           cd build
-          qmake .. "CONFIG+=release" "CONFIG+=static"
+          qmake .. "CONFIG+=release" "CONFIG+=static" \
+            "QMAKE_UIC=/ucrt64/share/qt6/bin/uic.exe" \
+            "QMAKE_RCC=/ucrt64/share/qt6/bin/rcc.exe"
           mingw32-make
           find . -name "*.exe"
           zip -j dsda-launcher-${{ env.REF_SLUG }}-win64.zip release/dsda-launcher.exe
