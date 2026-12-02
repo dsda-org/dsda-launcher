@@ -40,6 +40,8 @@ jobs:
             mingw-w64-ucrt-x86_64-qt6-static
             mingw-w64-ucrt-x86_64-libtiff
             mingw-w64-ucrt-x86_64-libwebp
+            mingw-w64-ucrt-x86_64-graphite2
+            mingw-w64-ucrt-x86_64-bzip2
             zip
 
       - name: Build

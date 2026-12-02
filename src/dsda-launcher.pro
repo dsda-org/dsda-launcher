@@ -60,6 +60,9 @@ win32 {
 
     static {
         QMAKE_LFLAGS += -static-libgcc -static-libstdc++ -static
+        LIBS += -lgraphite2
+        LIBS += -lbz2
+        LIBS += -lrpcrt4
     }
 }
 
