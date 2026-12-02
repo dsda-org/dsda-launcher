@@ -58,13 +58,6 @@ win32 {
     RC_ICONS = ../dist/icons/dsda-launcher.ico
     LIBS += -ldwmapi
 
-    QTPLUGIN += qjpeg
-    QTPLUGIN += qico
-    QTPLUGIN -= qtiff
-    QTPLUGIN -= qwebp
-    QTPLUGIN -= qwbmp
-    QTPLUGIN -= qtga
-
     static {
         QMAKE_LFLAGS += -static-libgcc -static-libstdc++ -static
     }
