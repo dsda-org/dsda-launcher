@@ -36,28 +36,23 @@ jobs:
             mingw-w64-ucrt-x86_64-gcc
             mingw-w64-ucrt-x86_64-make
             mingw-w64-ucrt-x86_64-qt6-base
+            mingw-w64-ucrt-x86_64-qt6-tools
             mingw-w64-ucrt-x86_64-qt6-static
             zip
 
       - name: Build
         shell: msys2 {0}
         run: |
-          export PATH="/ucrt64/qt6-static/bin:/ucrt64/bin:$PATH"
+          export PATH="/ucrt64/qt6-static/bin:/ucrt64/share/qt6/bin:/ucrt64/bin:$PATH"
 
           which g++ mingw32-make qmake
-          which uic
-          which rcc
-
-          ls -l /ucrt64/bin/uic.exe
-          ls -l /ucrt64/bin/rcc.exe
-          ls -l /ucrt64/qt6-static/bin/
 
           cd src
           mkdir build
           cd build
           qmake .. "CONFIG+=release" "CONFIG+=static" \
-            "QMAKE_UIC=/ucrt64/bin/uic.exe" \
-            "QMAKE_RCC=/ucrt64/bin/rcc.exe"
+            "QMAKE_UIC=/ucrt64/share/qt6/bin/uic.exe" \
+            "QMAKE_RCC=/ucrt64/share/qt6/bin/rcc.exe"
           mingw32-make
           find . -name "*.exe"
           zip -j dsda-launcher-${{ env.REF_SLUG }}-win64.zip release/dsda-launcher.exe
