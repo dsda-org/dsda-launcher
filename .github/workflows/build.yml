@@ -44,16 +44,20 @@ jobs:
         run: |
           export PATH="/ucrt64/qt6-static/bin:/ucrt64/bin:$PATH"
 
-          which g++ mingw32-make qmake || ls /ucrt64/qt6-static/bin
+          which g++ mingw32-make qmake
+          which uic
+          which rcc
 
-          find /ucrt64 -iname "uic*" -o -iname "rcc*" | head
+          ls -l /ucrt64/bin/uic.exe
+          ls -l /ucrt64/bin/rcc.exe
+          ls -l /ucrt64/qt6-static/bin/
 
           cd src
           mkdir build
           cd build
           qmake .. "CONFIG+=release" "CONFIG+=static" \
-            "QMAKE_UIC=/ucrt64/share/qt6/bin/uic.exe" \
-            "QMAKE_RCC=/ucrt64/share/qt6/bin/rcc.exe"
+            "QMAKE_UIC=/ucrt64/bin/uic.exe" \
+            "QMAKE_RCC=/ucrt64/bin/rcc.exe"
           mingw32-make
           find . -name "*.exe"
           zip -j dsda-launcher-${{ env.REF_SLUG }}-win64.zip release/dsda-launcher.exe
