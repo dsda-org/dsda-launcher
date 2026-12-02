@@ -45,14 +45,19 @@ jobs:
         run: |
           export PATH="/ucrt64/qt6-static/bin:/ucrt64/bin:/ucrt64/share/qt6/bin:$PATH"
 
-          qmake -query
-          qmake -query QT_INSTALL_HEADERS
-          qmake -query QT_INSTALL_LIBS
-          qmake -query QT_INSTALL_PREFIX
+          mkdir -p /ucrt64/qt6-static/bin
+          cp /ucrt64/share/qt6/bin/uic.exe /ucrt64/qt6-static/bin/uic.exe
+          cp /ucrt64/share/qt6/bin/rcc.exe /ucrt64/qt6-static/bin/rcc.exe
 
-          ls /ucrt64/qt6-static/include/qt6/QtWidgets/QWidget
-          ls /ucrt64/qt6-static/lib/libQt6Widgets.a
-          test -f /ucrt64/qt6-static/include/qt6/QtWidgets/QWidget
+          for d in /ucrt64/qt6-static/include/qt6/Qt*; do
+              name=$(basename "$d")
+              ln -sfn "qt6/$name" "/ucrt64/qt6-static/include/$name"
+          done
+
+          # Verify installation
+          test -f /ucrt64/qt6-static/bin/uic.exe
+          test -f /ucrt64/qt6-static/bin/rcc.exe
+          test -f /ucrt64/qt6-static/include/QtWidgets/QWidget
           test -f /ucrt64/qt6-static/lib/libQt6Widgets.a
 
           cd src
