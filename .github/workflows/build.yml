@@ -23,6 +23,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Set reference slug
+        shell: bash
         run: echo "REF_SLUG=${GITHUB_REF////_}" >> $GITHUB_ENV
 
       - name: Install with msys2
@@ -32,31 +33,22 @@ jobs:
           path-type: minimal
           update: true
           install: >-
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-make
+            mingw-w64-x86_64-qt6-static
             zip
-
-      - name: Install Qt
-        uses: jurplel/install-qt-action@a9c63c7c123f3069cff414e7e482d95dfa9d8125
-        with:
-          aqtversion: '==3.1.*'
-          version: '6.8.0'
-          host: 'windows'
-          target: 'desktop'
-          arch: 'win64_mingw'
-          tools: 'tools_mingw1310 tools_opensslv3_src'
 
       - name: Build
         shell: msys2 {0}
         run: |
-          QT_BIN="$(cygpath -u "$QT_ROOT_DIR")/bin"
-          MINGW_BIN="$(cygpath -u "$IQTA_TOOLS")/mingw1310_64/bin"
-          export PATH="$MINGW_BIN:$QT_BIN:$PATH"
+          export PATH="/mingw64/qt6-static/bin:/mingw64/bin:$PATH"
 
           which g++ mingw32-make qmake
 
           cd src
           mkdir build
           cd build
-          qmake ..
+          qmake .. "CONFIG+=release" "CONFIG+=static"
           mingw32-make
           find . -name "*.exe"
           zip -j dsda-launcher-${{ env.REF_SLUG }}-win64.zip release/dsda-launcher.exe
@@ -151,7 +143,7 @@ jobs:
           cd src
           mkdir build
           cd build
-          qmake .. "CONFIG+=macdeploy"
+          qmake .. "CONFIG+=release" "CONFIG+=macdeploy"
           make
           macdeployqt ./dsda-launcher.app
 
