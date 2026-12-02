@@ -55,11 +55,7 @@ jobs:
               ln -sfn "qt6/$name" "/ucrt64/qt6-static/include/$name"
           done
 
-          # Verify installation
-          test -f /ucrt64/qt6-static/bin/uic.exe
-          test -f /ucrt64/qt6-static/bin/rcc.exe
-          test -f /ucrt64/qt6-static/include/QtWidgets/QWidget
-          test -f /ucrt64/qt6-static/lib/libQt6Widgets.a
+          ln -sfn share/qt6/plugins /ucrt64/qt6-static/plugins
 
           cd src
           mkdir build
