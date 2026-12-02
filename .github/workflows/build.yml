@@ -48,6 +48,7 @@ jobs:
           mkdir -p /ucrt64/qt6-static/bin
           cp /ucrt64/share/qt6/bin/uic.exe /ucrt64/qt6-static/bin/uic.exe
           cp /ucrt64/share/qt6/bin/rcc.exe /ucrt64/qt6-static/bin/rcc.exe
+          cp /ucrt64/share/qt6/bin/rcc.exe /ucrt64/qt6-static/bin/rcc.exe
 
           for d in /ucrt64/qt6-static/include/qt6/Qt*; do
               name=$(basename "$d")
