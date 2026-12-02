@@ -56,6 +56,7 @@ FORMS += \
 win32 {
     CONFIG += c++11
     RC_ICONS = ../dist/icons/dsda-launcher.ico
+    LIBS += -ldwmapi
 
     static {
         QMAKE_LFLAGS += -static-libgcc -static-libstdc++ -static
