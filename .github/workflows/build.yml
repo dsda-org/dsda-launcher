@@ -17,7 +17,7 @@ jobs:
       - name: Set reference slug
         run: echo "REF_SLUG=${GITHUB_REF////_}" >> $GITHUB_ENV
 
-      - uses: msys2/setup-msys2@ec48f7c5447b3140e2b088413ae3a55687bccb6e
+      - uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c
         with:
           msystem: UCRT64
           path-type: minimal
